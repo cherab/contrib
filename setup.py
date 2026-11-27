@@ -1,4 +1,4 @@
-from setuptools import setup, find_packages, Extension
+from setuptools import setup, find_namespace_packages, Extension
 from Cython.Build import cythonize
 import sys
 import numpy
@@ -59,10 +59,12 @@ setup(
     project_urls=dict(
         Tracker="https://github.com/cherab/experimental/issues",
     ),
-    namespace_packages=["cherab"],
-    packages=find_packages(),
+    packages=find_namespace_packages(),
     include_package_data=True,
     install_requires=["cherab>=1.4"],
+    extras_require={
+        "viz": ["trimesh[easy]"],
+    },
     ext_modules=cythonize(
         extensions, nthreads=threads, force=force, compiler_directives=directives
     ),
