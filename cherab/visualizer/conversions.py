@@ -99,8 +99,8 @@ def _cylinder_to_trimesh(cylinder):
 
 
 def _sphere_to_trimesh(sphere):
-    tmsphere = tmc.sphere(radius=sphere.radius * _SCALE)
-    tmsphere = tmsphere.apply_transform(1/_SCALE)
+    tmsphere = tmc.icosphere(radius=sphere.radius * _SCALE)
+    tmsphere = tmsphere.apply_scale(1/_SCALE)
     transform = np.array([[sphere.to_root()[i, j] for j in range(4)] for i in range(4)])
     tmsphere.apply_transform(transform)
     return tmsphere
